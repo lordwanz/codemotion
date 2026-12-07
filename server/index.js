@@ -159,14 +159,22 @@ app.post('/api/render', async (req, res) => {
   res.setHeader('Cache-Control', 'no-cache');
   res.setHeader('X-Accel-Buffering', 'no');
 
-  const send = (msg) => res.write(`${JSON.stringify(msg)}\n`);
+  const send = (msg) => {
+    if (!res.writableEnded && !res.destroyed) {
+      try {
+        res.write(`${JSON.stringify(msg)}\n`);
+      } catch {}
+    }
+  };
   const controller = new AbortController();
-  res.on('close', () => {
-    if (!res.writableEnded) {
+  const handleDisconnect = () => {
+    if (!res.writableEnded && !controller.signal.aborted) {
       log('warn', c.yellow, 'RENDER', 'Client disconnected — aborting render');
       controller.abort();
     }
-  });
+  };
+  req.on('aborted', handleDisconnect);
+  res.on('close', handleDisconnect);
 
   const started = Date.now();
   const project = req.body || {};
@@ -228,11 +236,18 @@ app.post('/api/render', async (req, res) => {
       elapsedMs
     });
   } catch (err) {
+    const aborted = err?.name === 'AbortError' || controller.signal.aborted;
     const message = err?.message || String(err);
-    log('error', c.red, 'RENDER', `Failed: ${message}`);
-    send({ type: 'error', message });
+    if (aborted) {
+      log('warn', c.yellow, 'RENDER', 'Render dibatalkan dan file sementara dibersihkan.');
+    } else {
+      log('error', c.red, 'RENDER', `Failed: ${message}`);
+    }
+    send({ type: 'error', message: aborted ? 'Render dibatalkan.' : message });
   } finally {
-    res.end();
+    req.off('aborted', handleDisconnect);
+    res.off('close', handleDisconnect);
+    if (!res.writableEnded && !res.destroyed) res.end();
   }
 });
 

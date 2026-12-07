@@ -635,6 +635,7 @@ p { font-size: 34px; color: #a1a1aa; }`,
 
   // --- Render ---
   const handleRender = async () => {
+    if (renderControllerRef.current) return;
     setIsPlaying(false);
     const controller = new AbortController();
     renderControllerRef.current = controller;
@@ -690,26 +691,38 @@ p { font-size: 34px; color: #a1a1aa; }`,
       notify('Render MP4 selesai!');
       addLog('success', `Render selesai: ${result.fileName} (${(result.elapsedMs / 1000).toFixed(1)}s)`);
     } catch (err) {
-      const aborted = err.name === 'AbortError' || /dibatalkan/i.test(err.message);
+      const aborted =
+        controller.signal.aborted || err.name === 'AbortError' || /dibatalkan/i.test(err.message);
       setRenderState((prev) => ({
         ...prev,
         isRendering: false,
+        progress: aborted ? 0 : prev.progress,
+        currentFrame: aborted ? 0 : prev.currentFrame,
         stage: aborted ? 'Render dibatalkan.' : `Gagal: ${err.message}`
       }));
       if (aborted) {
-        notify('Render dibatalkan', 'error');
+        addLog('warn', 'Render dibatalkan oleh pengguna.');
+        notify('Render dibatalkan', 'info');
       } else {
         addLog('error', `Render gagal: ${err.message}`);
         setShowLogs(true);
         notify(`Render gagal: ${err.message}`, 'error');
       }
+    } finally {
+      if (renderControllerRef.current === controller) {
+        renderControllerRef.current = null;
+      }
     }
   };
 
-  const handleCancelRender = () => renderControllerRef.current?.abort();
+  const handleCancelRender = () => {
+    if (!renderControllerRef.current) return;
+    setRenderState((prev) => ({ ...prev, stage: 'Membatalkan render...' }));
+    renderControllerRef.current.abort();
+  };
 
   return (
-    <div className="h-screen w-screen bg-[#09090b] text-zinc-200 flex flex-col overflow-hidden select-none font-sans">
+    <div className="h-screen w-screen bg-[#090a0d] text-zinc-200 flex flex-col overflow-hidden select-none font-sans">
       <input
         ref={fileInputRef}
         type="file"
@@ -731,10 +744,10 @@ p { font-size: 34px; color: #a1a1aa; }`,
 
       {toastMessage && (
         <div
-          className={`fixed bottom-6 right-6 z-50 px-4 py-2.5 rounded border text-xs font-medium flex items-center gap-2 shadow-xl ${
+          className={`fixed bottom-6 right-6 z-50 px-4 py-2.5 rounded-xl border text-xs font-medium flex items-center gap-2 shadow-2xl backdrop-blur-md ${
             toastMessage.type === 'error'
-              ? 'bg-red-950/90 border-red-800 text-red-200'
-              : 'bg-zinc-900/95 border-zinc-700 text-zinc-100'
+              ? 'bg-red-950/90 border-red-500/30 text-red-200'
+              : 'bg-[#151821]/95 border-white/[0.1] text-zinc-100'
           }`}
         >
           {toastMessage.type === 'error' ? (

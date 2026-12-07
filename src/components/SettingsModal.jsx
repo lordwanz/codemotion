@@ -21,13 +21,16 @@ export default function SettingsModal({ open, onClose, aiConfig, onChangeAiConfi
 
   return (
     <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="w-full max-w-md bg-[#111216] border border-zinc-800 rounded-lg shadow-2xl overflow-hidden">
-        <div className="px-5 py-3.5 border-b border-zinc-800 flex items-center justify-between">
-          <div className="flex items-center gap-2">
+      <div className="w-full max-w-md bg-[#0e1015] border border-white/[0.1] rounded-2xl shadow-2xl overflow-hidden">
+        <div className="px-5 py-4 border-b border-white/[0.07] flex items-center justify-between">
+          <div className="flex items-center gap-2.5">
             <Settings className="w-4 h-4 text-sky-400" />
             <h2 className="font-semibold text-sm text-zinc-100">Settings — API AI</h2>
           </div>
-          <button onClick={onClose} className="text-zinc-500 hover:text-zinc-200">
+          <button
+            onClick={onClose}
+            className="p-1 rounded-md hover:bg-white/[0.07] text-zinc-500 hover:text-zinc-200 transition-colors"
+          >
             <X className="w-4 h-4" />
           </button>
         </div>
@@ -49,7 +52,7 @@ export default function SettingsModal({ open, onClose, aiConfig, onChangeAiConfi
                       model: p.model
                     }))
                   }
-                  className="px-2.5 py-1 rounded bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-[11px] text-zinc-200 transition-colors"
+                  className="px-2.5 py-1 rounded-lg bg-[#151821] hover:bg-white/[0.08] border border-white/[0.08] text-[11px] text-zinc-200 transition-colors"
                 >
                   {p.label}
                 </button>
@@ -65,7 +68,7 @@ export default function SettingsModal({ open, onClose, aiConfig, onChangeAiConfi
                 onChange={(e) =>
                   onChangeAiConfig((prev) => ({ ...prev, provider: e.target.value }))
                 }
-                className="w-full bg-zinc-950 border border-zinc-800 rounded px-2.5 py-1.5 text-xs text-zinc-200 outline-none focus:border-sky-500"
+                className="w-full bg-[#090a0d] border border-white/[0.1] rounded-lg px-2.5 py-1.5 text-xs text-zinc-200 outline-none focus:border-sky-400/60"
               >
                 <option value="openai">OpenAI Compatible</option>
                 <option value="gemini">Google Gemini</option>
@@ -79,7 +82,7 @@ export default function SettingsModal({ open, onClose, aiConfig, onChangeAiConfi
                 onChange={(e) =>
                   onChangeAiConfig((prev) => ({ ...prev, model: e.target.value }))
                 }
-                className="w-full bg-zinc-950 border border-zinc-800 rounded px-2.5 py-1.5 text-xs font-mono text-zinc-200 outline-none focus:border-sky-500"
+                className="w-full bg-[#090a0d] border border-white/[0.1] rounded-lg px-2.5 py-1.5 text-xs font-mono text-zinc-200 outline-none focus:border-sky-400/60"
               />
             </div>
           </div>
@@ -95,7 +98,7 @@ export default function SettingsModal({ open, onClose, aiConfig, onChangeAiConfi
                 onChange={(e) =>
                   onChangeAiConfig((prev) => ({ ...prev, baseUrl: e.target.value }))
                 }
-                className="w-full bg-zinc-950 border border-zinc-800 rounded px-2.5 py-1.5 text-xs font-mono text-zinc-200 outline-none focus:border-sky-500"
+                className="w-full bg-[#090a0d] border border-white/[0.1] rounded-lg px-2.5 py-1.5 text-xs font-mono text-zinc-200 outline-none focus:border-sky-400/60"
               />
             </div>
           )}
@@ -112,7 +115,7 @@ export default function SettingsModal({ open, onClose, aiConfig, onChangeAiConfi
               onChange={(e) =>
                 onChangeAiConfig((prev) => ({ ...prev, apiKey: e.target.value }))
               }
-              className="w-full bg-zinc-950 border border-zinc-800 rounded px-2.5 py-1.5 text-xs font-mono text-zinc-200 outline-none focus:border-sky-500"
+              className="w-full bg-[#090a0d] border border-white/[0.1] rounded-lg px-2.5 py-1.5 text-xs font-mono text-zinc-200 outline-none focus:border-sky-400/60"
             />
             <p className="text-[11px] text-zinc-500 mt-1.5">
               Disimpan lokal di browser (`localStorage`) dan dikirim lewat `/api/ai`.
@@ -120,10 +123,10 @@ export default function SettingsModal({ open, onClose, aiConfig, onChangeAiConfi
           </div>
         </div>
 
-        <div className="px-5 py-3 bg-[#0c0d10] border-t border-zinc-800 flex justify-end">
+        <div className="px-5 py-3.5 bg-[#090a0d] border-t border-white/[0.07] flex justify-end">
           <button
             onClick={onClose}
-            className="px-4 py-1.5 rounded bg-sky-500 hover:bg-sky-400 text-zinc-950 font-semibold text-xs transition-colors"
+            className="px-4 py-1.5 rounded-lg bg-sky-400 hover:bg-sky-300 text-zinc-950 font-semibold text-xs transition-colors"
           >
             Simpan & Tutup
           </button>

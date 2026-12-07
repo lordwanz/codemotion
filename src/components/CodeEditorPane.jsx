@@ -113,10 +113,10 @@ export default function CodeEditorPane({ code, language, onChange, onFormat }) {
   }, [code, language]);
 
   return (
-    <div className="relative flex-1 flex bg-[#0d0e11] font-mono text-[13px] leading-[22px] overflow-hidden select-none">
+    <div className="relative flex-1 flex bg-[#0b0c10] font-mono text-[13px] leading-[22px] overflow-hidden select-none">
       <div
         ref={lineNumbersRef}
-        className="w-12 py-3 bg-[#0a0b0d] border-r border-zinc-800/80 text-right pr-3 text-zinc-600 overflow-hidden shrink-0"
+        className="w-12 py-3 bg-[#090a0d] border-r border-white/[0.06] text-right pr-3 text-zinc-600 tabular-nums overflow-hidden shrink-0"
       >
         {lines.map((_, idx) => (
           <div key={idx} className="h-[22px]">

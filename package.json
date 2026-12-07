@@ -1,6 +1,6 @@
 {
   "name": "codemotion-studio",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "type": "module",
   "description": "CodeMotion Studio - programmatic HTML/CSS/JS video editor with React UI, AI Agent, and local MP4 rendering.",
   "license": "MIT",
@@ -22,6 +22,7 @@
     "public",
     "scripts",
     "server",
+    "skills",
     "src/lib",
     "index.html",
     "README.md"

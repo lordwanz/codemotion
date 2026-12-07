@@ -1,222 +1,112 @@
-# 🎬 CodeMotion Studio
+# CodeMotion Studio
 
-### Turn Code Into Motion.
+[![npm version](https://img.shields.io/npm/v/codemotion-studio?color=0ea5e9&label=npm)](https://www.npmjs.com/package/codemotion-studio)
+[![npm downloads](https://img.shields.io/npm/dm/codemotion-studio?color=10b981)](https://www.npmjs.com/package/codemotion-studio)
+[![node](https://img.shields.io/badge/node-%3E%3D20-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
+[![license](https://img.shields.io/badge/license-MIT-blue.svg)](./package.json)
 
-**CodeMotion Studio** adalah editor video programatik berbasis web untuk membuat animasi dan video profesional menggunakan HTML, CSS, dan JavaScript. Tulis kode, lihat hasilnya secara real-time, susun scene melalui timeline, dan render menjadi video MP4 langsung di komputer.
-
-<p align="center">
-  <img src="https://img.shields.io/npm/v/codemotion-studio?style=for-the-badge&color=0ea5e9&label=npm" />
-  <img src="https://img.shields.io/npm/dm/codemotion-studio?style=for-the-badge&color=10b981&label=downloads" />
-  <img src="https://img.shields.io/node/v/codemotion-studio?style=for-the-badge&color=339933&label=node.js" />
-  <img src="https://img.shields.io/github/license/USERNAME/CodeMotion?style=for-the-badge&color=blue" />
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/React-UI-61DAFB?style=flat-square&logo=react&logoColor=black" />
-  <img src="https://img.shields.io/badge/HTML5-Animation-E34F26?style=flat-square&logo=html5&logoColor=white" />
-  <img src="https://img.shields.io/badge/CSS3-Styling-1572B6?style=flat-square&logo=css3&logoColor=white" />
-  <img src="https://img.shields.io/badge/JavaScript-ESM-F7DF1E?style=flat-square&logo=javascript&logoColor=black" />
-  <img src="https://img.shields.io/badge/Puppeteer-Rendering-40B5A4?style=flat-square&logo=puppeteer&logoColor=white" />
-  <img src="https://img.shields.io/badge/FFmpeg-MP4%20Encoder-007808?style=flat-square&logo=ffmpeg&logoColor=white" />
-  <img src="https://img.shields.io/badge/Vite-Build-646CFF?style=flat-square&logo=vite&logoColor=white" />
-  <img src="https://img.shields.io/badge/AI%20Powered-Optional-8B5CF6?style=flat-square" />
-  <img src="https://img.shields.io/badge/Local%20Rendering-Private-10B981?style=flat-square" />
-  <img src="https://img.shields.io/badge/Open%20Source-MIT-blue?style=flat-square" />
-</p>
+Editor video programatik berbasis web (**React UI**) untuk membuat animasi video menggunakan **HTML, CSS, JS, atau React/JSX**, melihat live preview secara real-time, lalu merender menjadi **MP4 (H.264)** secara lokal melalui **Puppeteer + FFmpeg**.
 
 ---
 
-## ✨ Overview
+## Cara Pakai
 
-CodeMotion mengubah browser menjadi studio produksi video berbasis kode.
-
-Alih-alih mengedit video menggunakan timeline konvensional, kamu dapat membangun setiap scene menggunakan HTML, CSS, dan JavaScript. Semua animasi dikendalikan berdasarkan waktu dan frame sehingga hasil preview dan rendering tetap konsisten.
-
-**Write code. Design scenes. Control motion. Render video.**
-
-## 🚀 Features
-
-| Feature | Description |
-|---|---|
-| 💻 Code Editor | Editor HTML, CSS, dan JavaScript |
-| ⚡ Live Preview | Melihat hasil animasi secara langsung |
-| 🎞️ Frame-Based Animation | Animasi deterministik berdasarkan frame |
-| 🎬 Scene Timeline | Mengatur, memindahkan, dan mengubah durasi scene |
-| 🤖 AI Agent | Membuat dan mengedit animasi melalui percakapan AI |
-| 🔌 AI Providers | OpenAI, Gemini, Groq, OpenRouter, dan Ollama |
-| 🎨 Templates | Template video 16:9 dan 9:16 |
-| 📹 MP4 Rendering | Rendering menggunakan Puppeteer dan FFmpeg |
-| 📊 Render Progress | Memantau proses rendering |
-| 📝 Studio Logs | Melihat aktivitas, request, dan error |
-| 🖥️ Local Processing | Proses rendering berjalan secara lokal |
-
-### 🎨 Code-Based Animation
-
-Gunakan variabel khusus untuk mengendalikan animasi:
-
-```javascript
-window.onFrameUpdate = (time, progress, frame, fps) => {
-  const element = document.querySelector(".title");
-
-  element.style.opacity = progress;
-  element.style.transform =
-    `translateY(${40 - progress * 40}px)`;
-};
-```
-
-Variabel CSS yang tersedia:
-
-```css
-.element {
-  opacity: var(--progress);
-  transform: translateX(calc(var(--time) * 10px));
-}
-```
-
-### 🎬 Interactive Timeline
-
-- Drag & drop scene.
-- Resize durasi scene.
-- Horizontal scrolling.
-- Zoom timeline berdasarkan pixel per detik.
-- Mengatur urutan scene.
-- Merapikan susunan scene.
-
-### 🤖 AI-Assisted Creation
-
-Hubungkan provider AI pilihanmu untuk membuat atau mengedit animasi melalui AI Agent.
-
-Provider yang didukung:
-- OpenAI
-- Google Gemini
-- Groq
-- OpenRouter
-- Ollama
-
-Konfigurasi API disimpan secara lokal di browser.
-
----
-
-## 📦 Installation
-
-### Option 1 — Install via npm
-
-Instal secara global:
+### 1. Lewat npm (Langsung Pakai)
 
 ```bash
+# Jalankan langsung tanpa install global:
+npx codemotion-studio
+
+# Atau install global agar bisa dipanggil dari mana saja:
 npm install -g codemotion-studio
-```
-
-Jalankan studio:
-
-```bash
 codemotion-studio
 ```
 
-Studio akan tersedia di:
+Buka `http://127.0.0.1:3333` di browser.
 
-```text
-http://localhost:3333
-```
+### 2. Render Proyek dari CLI
 
-### Option 2 — Render via CLI
-
-Render project langsung dari terminal:
+Jika sudah punya file proyek `.framecode.json` (bisa diekspor dari tombol **Save JSON** di Studio atau dibuat oleh AI Agent):
 
 ```bash
 codemotion proyek.framecode.json --res=1080p --fps=30
 ```
 
-Atau gunakan script npm:
+Opsi `--res` yang tersedia: `720p`, `1080p`, `4K`. Hasil `.mp4` akan tersimpan di folder `renders/`.
+
+### 3. Dari Source (Development)
 
 ```bash
-npm run render -- proyek.framecode.json --res=4K --fps=60
-```
-
-### Option 3 — Build from Source
-
-Clone repository:
-
-```bash
-git clone https://github.com/USERNAME/CodeMotion.git
-
-cd CodeMotion
-
+git clone https://github.com/lordwanz/codemotion.git
+cd codemotion
 npm install
-
 npm run dev
 ```
 
-Buka:
+> **Catatan `allowScripts`:** Jika `npm` memblokir script install (sehingga Chromium Puppeteer atau binary FFmpeg belum terpasang), jalankan:
+> ```bash
+> npm install-scripts approve esbuild ffmpeg-static puppeteer
+> npm rebuild esbuild ffmpeg-static puppeteer
+> ```
+
+---
+
+## Alur Kerja di Studio
+
+1. **Pilih / Buat Scene** di panel **Explorer** (kiri) atau pilih starter project di tab **Templates**.
+2. **Tulis Kode Animasi** di **Editor** (`index.html`, `style.css`, `animation.js`, atau `Composition.jsx` untuk mode React):
+   - **HTML/CSS/JS**: Gunakan CSS variable `--time`, `--progress` (`0..1`), `--frame`, atau hook `window.onFrameUpdate = (time, progress, frame, fps) => { ... }`.
+   - **React/JSX**: Tersedia global `useCurrentFrame()`, `useVideoConfig()`, `interpolate()`, `spring()`, `AbsoluteFill`, `Sequence`, dan `Composition`.
+   - Hindari CSS `@keyframes` atau `setTimeout`/`requestAnimationFrame` agar animasi 100% deterministik per frame saat dirender.
+3. **Preview & Atur Timeline**:
+   - Atur resolusi (`720p`, `1080p`, `4K`, `9:16`, `1:1`), `FPS`, dan zoom di **Live Preview**.
+   - Drag & drop urutan scene, tarik tepi kanan klip untuk mengubah durasi, atau klik **Add Audio** untuk trek audio.
+4. **AI Agent Chat (Opsional)**:
+   - Klik tombol **AI Agent** di Topbar, atur API Key di **Settings** (OpenAI, Gemini, Groq, OpenRouter, atau Ollama lokal), lalu minta AI membuat atau mengedit animasi scene secara langsung.
+5. **Render MP4**:
+   - Klik **Render Video**, pilih resolusi & FPS, lalu klik **Render MP4**.
+   - Jika render dibatalkan (**Cancel Render**), FFmpeg & Puppeteer dihentikan dengan aman dan file sementara otomatis dibersihkan tanpa meninggalkan `.mp4` rusak.
+
+---
+
+## Skill AI Agent (`SKILL.md`)
+
+Repo ini menyertakan skill siap pakai untuk AI Agent (Antigravity, Claude Code, Codex, Cursor, dll.) di:
 
 ```text
-http://localhost:3333
+skills/codemotion-studio/SKILL.md
 ```
 
-Build production:
+### Cara Memasang Skill ke AI Agent
+
+Salin folder `skills/codemotion-studio` ke direktori skills agen Anda, misalnya:
 
 ```bash
-npm run build
-npm start
+# Untuk Antigravity / .agents skills global:
+cp -r skills/codemotion-studio ~/.agents/skills/codemotion-studio
+
+# Atau untuk Claude Code:
+cp -r skills/codemotion-studio ~/.claude/skills/codemotion-studio
 ```
+
+Dengan skill ini, AI Agent dapat langsung:
+- Membuat file proyek `.framecode.json` dengan animasi HTML/CSS/JS atau React/JSX yang deterministik per frame.
+- Merender video ke MP4 lewat CLI (`codemotion <file> --res=1080p --fps=30`) atau HTTP API (`POST /api/render`).
 
 ---
 
-## ⚙️ Requirements
-
-| Dependency | Requirement |
-|---|---|
-| Node.js | >= 20 |
-| npm | Compatible with Node.js |
-| Chromium | Managed through Puppeteer |
-| FFmpeg | Via ffmpeg-static |
-
-Jika script instalasi npm diblokir, gunakan:
+## Script npm
 
 ```bash
-npm install-scripts approve esbuild ffmpeg-static puppeteer
-npm rebuild esbuild ffmpeg-static puppeteer
+npm run dev      # Mode development + HMR → http://127.0.0.1:3333
+npm run build    # Build frontend React ke dist/
+npm start        # Mode production dari dist/ → http://127.0.0.1:3333
+npm run render -- proyek.framecode.json --res=4K --fps=60
 ```
 
 ---
 
-## 🎥 Rendering Engine
-
-CodeMotion menggunakan pipeline rendering berbasis frame:
-
-```text
-HTML + CSS + JavaScript
-          │
-          ▼
-   Scene Document
-          │
-          ▼
-   Puppeteer / Chromium
-          │
-          ▼
-    Frame-by-Frame
-          │
-          ▼
-      FFmpeg
-          │
-          ▼
-       MP4 Video
-```
-
-### Rendering Process
-
-1. `buildSceneDocument()` menghasilkan dokumen HTML mandiri untuk setiap scene.
-2. Puppeteer membuka dokumen dan menunggu `window.__FC_READY`.
-3. Renderer mengirim waktu, progress, dan nomor frame melalui `__FC_setFrame()`.
-4. Setiap frame ditangkap sebagai PNG.
-5. Frame dialirkan melalui stdin FFmpeg.
-6. FFmpeg menggabungkan frame menjadi MP4 menggunakan H.264 dan `yuv420p`.
-
-Tidak perlu menyimpan seluruh frame PNG sebagai file sementara.
-
----
-
-## 📁 Project Structure
+## Struktur Proyek
 
 ```text
 CodeMotion/
@@ -224,117 +114,27 @@ CodeMotion/
 ├── vite.config.js
 ├── package.json
 ├── README.md
-│
+├── skills/
+│   └── codemotion-studio/
+│       └── SKILL.md             # Skill AI Agent untuk membuat & merender video
 ├── server/
-│   ├── index.js
-│   ├── renderer.js
-│   └── cli.js
-│
+│   ├── index.js                 # Express server, banner & logs, /api/render, /api/ai
+│   ├── renderer.js              # Puppeteer frame capture → FFmpeg MP4 (safe cancel)
+│   └── cli.js                   # CLI renderer (`codemotion` / `npm run render`)
 ├── scripts/
-│   └── copy-vendor.mjs
-│
+│   └── copy-vendor.mjs          # Salin vendor runtime ke public/vendor
 └── src/
-    ├── App.jsx
-    │
-    ├── data/
-    │   └── templates.js
-    │
-    ├── lib/
-    │   ├── constants.js
-    │   ├── renderClient.js
-    │   └── sceneDocument.js
-    │
-    └── components/
-        ├── Topbar.jsx
-        ├── Sidebar.jsx
-        ├── EditorPanel.jsx
-        ├── PreviewPanel.jsx
-        ├── Timeline.jsx
-        ├── AiChatPanel.jsx
-        ├── SettingsModal.jsx
-        ├── LogPanel.jsx
-        └── RenderModal.jsx
+    ├── App.jsx                  # State utama studio, playback, history, AI & render
+    ├── data/templates.js        # Starter project HTML/CSS/JS (16:9 & 9:16)
+    ├── lib/                     # Constants, renderClient (NDJSON), sceneDocument
+    └── components/              # Topbar, Sidebar, EditorPanel, PreviewPanel, Timeline,
+                                 # AiChatPanel, SettingsModal, LogPanel, RenderModal
 ```
 
 ---
 
-## 🛠️ Available Scripts
+## Cara Kerja Render
 
-| Command | Description |
-|---|---|
-| `npm run dev` | Development server dengan HMR |
-| `npm run build` | Build frontend production |
-| `npm start` | Jalankan production server |
-| `npm run render` | Render project menjadi MP4 |
-
----
-
-## 🎯 Use Cases
-
-CodeMotion dapat digunakan untuk membuat:
-
-- Cinematic advertisements.
-- Product showcases.
-- Motion graphics.
-- Kinetic typography.
-- Animated presentations.
-- Social media videos.
-- Logo animations.
-- Animated infographics.
-- Technology explainers.
-
----
-
-## 🔐 Privacy & Local Processing
-
-CodeMotion dirancang agar proses pembuatan dan rendering video berjalan di komputer pengguna.
-
-- Rendering menggunakan Chromium dan FFmpeg lokal.
-- File project dapat disimpan secara lokal.
-- API key AI disimpan dalam browser.
-- Koneksi ke provider AI hanya digunakan ketika fitur AI dipakai.
-
-**Catatan:** Penggunaan AI tetap bergantung pada provider yang dikonfigurasi. Jangan memasukkan API key ke dalam source code yang dibagikan secara publik.
-
----
-
-## 🗺️ Roadmap
-
-- [x] HTML, CSS, dan JavaScript editor
-- [x] Live preview
-- [x] Scene timeline
-- [x] AI Agent integration
-- [x] Local MP4 rendering
-- [x] CLI rendering
-- [ ] Advanced keyframe editor
-- [ ] Audio waveform editor
-- [ ] Advanced transition system
-- [ ] More video templates
-- [ ] Plugin ecosystem
-
----
-
-## 🤝 Contributing
-
-Contributions, bug reports, feature requests, and suggestions are welcome!
-
-1. Fork repository.
-2. Create a feature branch.
-3. Commit your changes.
-4. Open a Pull Request.
-
----
-
-## 📄 License
-
-Distributed under the MIT License. See [LICENSE](./LICENSE) for more information.
-
----
-
-<p align="center">
-  <b>CodeMotion Studio</b>
-  <br />
-  Turn Code Into Motion.
-  <br /><br />
-  Made for developers who love creating.
-</p>
+1. Setiap scene diubah menjadi dokumen HTML mandiri oleh `buildSceneDocument()` — dokumen yang sama dipakai oleh **Live Preview** dan **Renderer**.
+2. Puppeteer membuka dokumen scene, menunggu `window.__FC_READY`, lalu mengirim waktu & nomor frame lewat `__FC_setFrame(time, progress, frame, transition)` untuk setiap frame.
+3. Screenshot PNG dialirkan langsung ke stdin **FFmpeg** (`libx264`, `yuv420p`) ke file sementara, lalu di-rename ke `renders/*.mp4` hanya setelah encoding selesai sempurna.

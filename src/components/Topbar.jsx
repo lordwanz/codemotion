@@ -1,5 +1,17 @@
 import React from 'react';
-import { Bot, Code2, Film, FolderOpen, Pause, Play, Redo2, Save, Settings, Terminal, Undo2 } from 'lucide-react';
+import {
+  Bot,
+  Code2,
+  Film,
+  FolderOpen,
+  Pause,
+  Play,
+  Redo2,
+  Save,
+  Settings,
+  Terminal,
+  Undo2
+} from 'lucide-react';
 
 export default function Topbar({
   projectName,
@@ -25,13 +37,13 @@ export default function Topbar({
   onOpenSettings
 }) {
   return (
-    <header className="h-12 bg-[#0c0d10] border-b border-zinc-800/90 px-3 flex items-center justify-between shrink-0">
+    <header className="h-12 bg-[#0e1015] border-b border-white/[0.07] px-3.5 flex items-center justify-between shrink-0">
       <div className="flex items-center gap-3">
-        <div className="flex items-center gap-2 pr-3 border-r border-zinc-800">
-          <div className="w-7 h-7 rounded bg-sky-500 text-zinc-950 font-black flex items-center justify-center text-xs tracking-tighter">
+        <div className="flex items-center gap-2.5 pr-3.5 border-r border-white/[0.07]">
+          <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-sky-400 to-cyan-500 text-zinc-950 font-bold flex items-center justify-center text-[11px] tracking-tight shadow-sm shadow-sky-500/20">
             CM
           </div>
-          <span className="font-semibold text-sm tracking-tight text-zinc-100">
+          <span className="font-semibold text-[13px] tracking-tight text-zinc-100">
             CodeMotion <span className="text-zinc-500 font-normal">Studio</span>
           </span>
         </div>
@@ -41,13 +53,13 @@ export default function Topbar({
             type="text"
             value={projectName}
             onChange={(e) => onProjectNameChange(e.target.value)}
-            className="bg-transparent hover:bg-zinc-900 focus:bg-zinc-900 border border-transparent focus:border-zinc-700 rounded px-2 py-1 text-xs font-medium text-zinc-200 outline-none w-44 transition-colors"
+            className="bg-transparent hover:bg-white/[0.04] focus:bg-white/[0.06] border border-transparent focus:border-white/[0.12] rounded-md px-2 py-1 text-xs font-medium text-zinc-200 outline-none w-44 transition-colors"
             title="Rename Project"
           />
-          <span className="text-[11px] text-zinc-500 flex items-center gap-1">
+          <span className="text-[11px] text-zinc-400 flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-white/[0.03] border border-white/[0.06]">
             <span
               className={`w-1.5 h-1.5 rounded-full ${
-                saveStatus === 'Saved' ? 'bg-emerald-500' : 'bg-amber-400'
+                saveStatus === 'Saved' ? 'bg-emerald-400' : 'bg-amber-400'
               }`}
             />
             {saveStatus}
@@ -55,11 +67,11 @@ export default function Topbar({
         </div>
       </div>
 
-      <div className="hidden md:flex items-center gap-1 bg-zinc-900/70 p-1 rounded border border-zinc-800/80">
+      <div className="hidden md:flex items-center gap-0.5 bg-white/[0.03] p-1 rounded-lg border border-white/[0.06]">
         <button
           onClick={onUndo}
           disabled={!canUndo}
-          className="p-1.5 rounded hover:bg-zinc-800 disabled:opacity-30 text-zinc-300"
+          className="p-1.5 rounded-md hover:bg-white/[0.07] disabled:opacity-30 text-zinc-300 transition-colors"
           title="Undo"
         >
           <Undo2 className="w-3.5 h-3.5" />
@@ -67,15 +79,15 @@ export default function Topbar({
         <button
           onClick={onRedo}
           disabled={!canRedo}
-          className="p-1.5 rounded hover:bg-zinc-800 disabled:opacity-30 text-zinc-300"
+          className="p-1.5 rounded-md hover:bg-white/[0.07] disabled:opacity-30 text-zinc-300 transition-colors"
           title="Redo"
         >
           <Redo2 className="w-3.5 h-3.5" />
         </button>
-        <div className="w-px h-4 bg-zinc-800 mx-1" />
+        <div className="w-px h-4 bg-white/[0.08] mx-1" />
         <button
           onClick={onOpenProject}
-          className="px-2 py-1 rounded hover:bg-zinc-800 text-xs text-zinc-300 flex items-center gap-1.5"
+          className="px-2.5 py-1 rounded-md hover:bg-white/[0.07] text-xs text-zinc-300 flex items-center gap-1.5 transition-colors"
           title="Open Project (.json)"
         >
           <FolderOpen className="w-3.5 h-3.5 text-zinc-400" />
@@ -83,7 +95,7 @@ export default function Topbar({
         </button>
         <button
           onClick={onSaveProject}
-          className="px-2 py-1 rounded hover:bg-zinc-800 text-xs text-zinc-300 flex items-center gap-1.5"
+          className="px-2.5 py-1 rounded-md hover:bg-white/[0.07] text-xs text-zinc-300 flex items-center gap-1.5 transition-colors"
           title="Save / Export Project JSON"
         >
           <Save className="w-3.5 h-3.5 text-zinc-400" />
@@ -91,14 +103,14 @@ export default function Topbar({
         </button>
       </div>
 
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-1.5">
         <div
-          className="hidden xl:flex items-center gap-1.5 px-2.5 py-1 rounded bg-zinc-900 border border-zinc-800 text-[11px] font-mono"
+          className="hidden xl:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.03] border border-white/[0.06] text-[11px] font-mono mr-1"
           title="Status renderer lokal (Puppeteer + FFmpeg) di komputer Anda"
         >
           <span
-            className={`w-2 h-2 rounded-full ${
-              rendererOnline ? 'bg-emerald-400 animate-pulse' : 'bg-zinc-600'
+            className={`w-1.5 h-1.5 rounded-full ${
+              rendererOnline ? 'bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.6)]' : 'bg-zinc-600'
             }`}
           />
           <span className="text-zinc-400">
@@ -108,10 +120,10 @@ export default function Topbar({
 
         <button
           onClick={onToggleAiChat}
-          className={`px-2.5 py-1.5 rounded border text-xs font-medium flex items-center gap-1.5 transition-colors ${
+          className={`px-2.5 py-1.5 rounded-lg border text-xs font-medium flex items-center gap-1.5 transition-colors ${
             showAiChat
-              ? 'bg-sky-500/15 border-sky-500/40 text-sky-300'
-              : 'bg-zinc-900 hover:bg-zinc-800 border-zinc-800 text-zinc-400 hover:text-zinc-200'
+              ? 'bg-sky-500/15 border-sky-500/35 text-sky-300'
+              : 'bg-white/[0.03] hover:bg-white/[0.07] border-white/[0.07] text-zinc-400 hover:text-zinc-200'
           }`}
           title="Buka / Tutup AI Agent Chat"
         >
@@ -121,10 +133,10 @@ export default function Topbar({
 
         <button
           onClick={onToggleEditor}
-          className={`px-2.5 py-1.5 rounded border text-xs font-medium flex items-center gap-1.5 transition-colors ${
+          className={`px-2.5 py-1.5 rounded-lg border text-xs font-medium flex items-center gap-1.5 transition-colors ${
             showEditor
-              ? 'bg-sky-500/15 border-sky-500/40 text-sky-300'
-              : 'bg-zinc-900 hover:bg-zinc-800 border-zinc-800 text-zinc-400 hover:text-zinc-200'
+              ? 'bg-sky-500/15 border-sky-500/35 text-sky-300'
+              : 'bg-white/[0.03] hover:bg-white/[0.07] border-white/[0.07] text-zinc-400 hover:text-zinc-200'
           }`}
           title="Tampilkan / Tutup Code Editor"
         >
@@ -134,17 +146,17 @@ export default function Topbar({
 
         <button
           onClick={onToggleLogs}
-          className={`px-2.5 py-1.5 rounded border text-xs font-medium flex items-center gap-1.5 transition-colors ${
+          className={`px-2.5 py-1.5 rounded-lg border text-xs font-medium flex items-center gap-1.5 transition-colors ${
             showLogs
-              ? 'bg-sky-500/15 border-sky-500/40 text-sky-300'
-              : 'bg-zinc-900 hover:bg-zinc-800 border-zinc-800 text-zinc-400 hover:text-zinc-200'
+              ? 'bg-sky-500/15 border-sky-500/35 text-sky-300'
+              : 'bg-white/[0.03] hover:bg-white/[0.07] border-white/[0.07] text-zinc-400 hover:text-zinc-200'
           }`}
           title="Tampilkan / Sembunyikan Studio Logs"
         >
           <Terminal className="w-3.5 h-3.5" />
           <span className="hidden sm:inline">Logs</span>
           {logCount > 0 && (
-            <span className="text-[10px] font-mono px-1 rounded bg-zinc-800 text-zinc-300">
+            <span className="text-[10px] font-mono tabular-nums px-1.5 py-0.2 rounded-full bg-white/[0.08] text-zinc-300">
               {logCount}
             </span>
           )}
@@ -152,15 +164,17 @@ export default function Topbar({
 
         <button
           onClick={onOpenSettings}
-          className="p-1.5 rounded border bg-zinc-900 hover:bg-zinc-800 border-zinc-800 text-zinc-400 hover:text-zinc-200 transition-colors"
+          className="p-1.5 rounded-lg border bg-white/[0.03] hover:bg-white/[0.07] border-white/[0.07] text-zinc-400 hover:text-zinc-200 transition-colors"
           title="Settings (API AI)"
         >
           <Settings className="w-3.5 h-3.5" />
         </button>
 
+        <div className="w-px h-5 bg-white/[0.07] mx-0.5" />
+
         <button
           onClick={onTogglePlay}
-          className="px-3 py-1.5 rounded bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-xs font-medium flex items-center gap-1.5 transition-colors"
+          className="px-3 py-1.5 rounded-lg bg-white/[0.06] hover:bg-white/[0.1] border border-white/[0.09] text-xs font-medium text-zinc-100 flex items-center gap-1.5 transition-colors"
         >
           {isPlaying ? (
             <>
@@ -177,7 +191,7 @@ export default function Topbar({
 
         <button
           onClick={onRender}
-          className="px-3.5 py-1.5 rounded bg-sky-500 hover:bg-sky-400 text-zinc-950 font-semibold text-xs flex items-center gap-1.5 transition-colors"
+          className="px-3.5 py-1.5 rounded-lg bg-sky-400 hover:bg-sky-300 text-zinc-950 font-semibold text-xs flex items-center gap-1.5 transition-colors shadow-sm shadow-sky-500/20"
         >
           <Film className="w-3.5 h-3.5" />
           <span>Render Video</span>

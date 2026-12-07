@@ -34,6 +34,16 @@ function sanitize(name) {
   return String(name || 'output').replace(/[^\w.-]+/g, '_').slice(0, 80);
 }
 
+function createAbortError(message = 'Render dibatalkan.') {
+  const err = new Error(message);
+  err.name = 'AbortError';
+  return err;
+}
+
+function throwIfAborted(signal) {
+  if (signal?.aborted) throw createAbortError();
+}
+
 function spawnFfmpeg(outFile, fps, crf) {
   const proc = spawn(
     ffmpegPath,
@@ -52,6 +62,7 @@ function spawnFfmpeg(outFile, fps, crf) {
     { stdio: ['pipe', 'ignore', 'pipe'] }
   );
   let stderr = '';
+  proc.stdin.on('error', () => {});
   proc.stderr.on('data', (d) => {
     stderr += d.toString();
     if (stderr.length > 20000) stderr = stderr.slice(-20000);
@@ -62,6 +73,8 @@ function spawnFfmpeg(outFile, fps, crf) {
       code === 0 ? resolve() : reject(new Error(`FFmpeg keluar dengan kode ${code}\n${stderr}`))
     );
   });
+  // Prevent UnhandledPromiseRejection if FFmpeg exits/is killed before `await ffmpeg.exited`
+  exited.catch(() => {});
   const write = (buf) =>
     new Promise((resolve, reject) => {
       if (proc.stdin.destroyed) return reject(new Error('FFmpeg pipe tertutup'));
@@ -86,37 +99,60 @@ export async function renderProject(project, { baseUrl, outDir, onProgress, onLo
   const width = Number(project.resolution?.width) || 1920;
   const height = Number(project.resolution?.height) || 1080;
 
+  throwIfAborted(signal);
   if (!scenes.length) throw new Error('Proyek tidak punya scene untuk dirender.');
 
   fs.mkdirSync(outDir, { recursive: true });
   const stamp = new Date().toISOString().replace(/[-:T]/g, '').slice(0, 14);
   const fileName = `${sanitize(projectName)}_${stamp}.mp4`;
   const outFile = path.join(outDir, fileName);
+  const tempOutFile = path.join(outDir, `.tmp_${fileName}`);
 
   const frameCounts = scenes.map((s) => Math.max(1, Math.round((s.duration || 1) * fps)));
   const totalFrames = frameCounts.reduce((a, b) => a + b, 0);
 
   const crf = width >= 3000 ? 20 : 18;
-  onLog?.({ level: 'info', message: `Menyiapkan FFmpeg (H.264, CRF ${crf}, ${width}x${height} @ ${fps}fps)` });
-  const ffmpeg = spawnFfmpeg(outFile, fps, crf);
+  let ffmpeg = null;
+  let browser = null;
+  let activePage = null;
 
-  onLog?.({ level: 'info', message: 'Membuka headless Chromium (Puppeteer)...' });
-  const browser = await puppeteer.launch({
-    headless: true,
-    args: ['--hide-scrollbars', '--font-render-hinting=none', '--disable-lcd-text']
-  });
+  const onAbort = () => {
+    try {
+      ffmpeg?.proc?.kill('SIGKILL');
+    } catch {}
+    try {
+      browser?.close().catch(() => {});
+    } catch {}
+  };
+  signal?.addEventListener('abort', onAbort, { once: true });
 
   let rendered = 0;
   try {
+    throwIfAborted(signal);
+    onLog?.({ level: 'info', message: `Menyiapkan FFmpeg (H.264, CRF ${crf}, ${width}x${height} @ ${fps}fps)` });
+    ffmpeg = spawnFfmpeg(tempOutFile, fps, crf);
+
+    throwIfAborted(signal);
+    onLog?.({ level: 'info', message: 'Membuka headless Chromium (Puppeteer)...' });
+    browser = await puppeteer.launch({
+      headless: true,
+      args: ['--hide-scrollbars', '--font-render-hinting=none', '--disable-lcd-text']
+    });
+    throwIfAborted(signal);
+
     for (let si = 0; si < scenes.length; si++) {
+      throwIfAborted(signal);
       const scene = scenes[si];
       onLog?.({ level: 'info', message: `Memuat scene ${si + 1}/${scenes.length}: ${scene.name} (${frameCounts[si]} frames)` });
       const page = await browser.newPage();
+      activePage = page;
       page.on('pageerror', (err) => {
-        onLog?.({ level: 'error', message: `[${scene.name}] Page Error: ${err?.message || err}` });
+        if (!signal?.aborted) {
+          onLog?.({ level: 'error', message: `[${scene.name}] Page Error: ${err?.message || err}` });
+        }
       });
       page.on('console', (msg) => {
-        if (msg.type() === 'error') {
+        if (msg.type() === 'error' && !signal?.aborted) {
           onLog?.({ level: 'error', message: `[${scene.name}] Console Error: ${msg.text()}` });
         }
       });
@@ -130,11 +166,13 @@ export async function renderProject(project, { baseUrl, outDir, onProgress, onLo
         baseUrl
       });
       await page.setContent(doc, { waitUntil: 'load', timeout: 60000 });
+      throwIfAborted(signal);
       await page.waitForFunction('window.__FC_READY === true', { timeout: 30000 });
+      throwIfAborted(signal);
       await page.evaluate(() => (document.fonts ? document.fonts.ready : Promise.resolve()));
 
       for (let f = 0; f < frameCounts[si]; f++) {
-        if (signal?.aborted) throw new Error('Render dibatalkan.');
+        throwIfAborted(signal);
         const localTime = f / fps;
         const progress = f / frameCounts[si];
         const transitionStyle = transitionAt(scene, localTime);
@@ -152,7 +190,9 @@ export async function renderProject(project, { baseUrl, outDir, onProgress, onLo
           transitionStyle
         );
 
+        throwIfAborted(signal);
         const shot = await page.screenshot({ type: 'png' });
+        throwIfAborted(signal);
         await ffmpeg.write(shot);
         rendered++;
         onProgress?.({
@@ -163,17 +203,34 @@ export async function renderProject(project, { baseUrl, outDir, onProgress, onLo
           sceneCount: scenes.length
         });
       }
-      await page.close();
+      await page.close().catch(() => {});
+      activePage = null;
     }
 
+    throwIfAborted(signal);
     onLog?.({ level: 'info', message: `Menyelesaikan encoding MP4 (${totalFrames} frames)...` });
     ffmpeg.proc.stdin.end();
     await ffmpeg.exited;
+    throwIfAborted(signal);
+    fs.renameSync(tempOutFile, outFile);
   } catch (err) {
-    ffmpeg.proc.kill('SIGKILL');
+    try {
+      ffmpeg?.proc?.kill('SIGKILL');
+    } catch {}
+    if (ffmpeg) {
+      await ffmpeg.exited.catch(() => {});
+    }
+    try {
+      fs.rmSync(tempOutFile, { force: true });
+    } catch {}
+    if (signal?.aborted && err?.name !== 'AbortError') {
+      throw createAbortError();
+    }
     throw err;
   } finally {
-    await browser.close().catch(() => {});
+    signal?.removeEventListener('abort', onAbort);
+    await activePage?.close().catch(() => {});
+    await browser?.close().catch(() => {});
   }
 
   return { file: fileName, path: outFile, totalFrames, width, height, fps };
