@@ -1,6 +1,12 @@
 ---
 name: codemotion-studio
 description: Create, edit, preview, and render programmatic HTML/CSS/JS or React/JSX videos to MP4 using CodeMotion Studio (`codemotion` / `codemotion-studio`). Use when an AI agent needs to generate motion graphics, product demos, kinetic typography, or data-driven videos as JSON projects and render them locally to MP4 via CLI or HTTP API.
+license: MIT
+compatibility: Compatible with Antigravity, Claude Code, Codex, Cursor, Windsurf, OpenCode, and any Agent Skills (SKILL.md) compatible AI agent. Requires Node.js >= 20.
+metadata:
+  author: lordwanz
+  repository: https://github.com/lordwanz/codemotion
+  package: codemotion-studio
 ---
 
 # CodeMotion Studio Skill

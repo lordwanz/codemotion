@@ -1,11 +1,30 @@
-# CodeMotion Studio
+# 🎬 CodeMotion Studio
 
-[![npm version](https://img.shields.io/npm/v/codemotion-studio?color=0ea5e9&label=npm)](https://www.npmjs.com/package/codemotion-studio)
-[![npm downloads](https://img.shields.io/npm/dm/codemotion-studio?color=10b981)](https://www.npmjs.com/package/codemotion-studio)
-[![node](https://img.shields.io/badge/node-%3E%3D20-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
-[![license](https://img.shields.io/badge/license-MIT-blue.svg)](./package.json)
+### Turn Code Into Motion.
 
-Editor video programatik berbasis web (**React UI**) untuk membuat animasi video menggunakan **HTML, CSS, JS, atau React/JSX**, melihat live preview secara real-time, lalu merender menjadi **MP4 (H.264)** secara lokal melalui **Puppeteer + FFmpeg**.
+**CodeMotion Studio** adalah editor video programatik berbasis web (**React UI**) untuk membuat animasi dan video profesional menggunakan **HTML, CSS, JavaScript, dan React/JSX**. Tulis kode, lihat hasilnya secara real-time, susun scene melalui timeline, dan render menjadi video **MP4 (H.264)** langsung di komputer melalui **Puppeteer + FFmpeg**.
+
+<p align="center">
+  <a href="https://www.npmjs.com/package/codemotion-studio"><img src="https://img.shields.io/npm/v/codemotion-studio?style=for-the-badge&color=0ea5e9&label=npm" alt="npm version" /></a>
+  <a href="https://www.npmjs.com/package/codemotion-studio"><img src="https://img.shields.io/npm/dm/codemotion-studio?style=for-the-badge&color=10b981&label=downloads" alt="npm downloads" /></a>
+  <img src="https://img.shields.io/node/v/codemotion-studio?style=for-the-badge&color=339933&label=node.js" alt="node version" />
+  <a href="https://github.com/lordwanz/codemotion/blob/main/LICENSE"><img src="https://img.shields.io/github/license/lordwanz/codemotion?style=for-the-badge&color=3b82f6" alt="license" /></a>
+  <a href="https://github.com/lordwanz/codemotion"><img src="https://img.shields.io/github/stars/lordwanz/codemotion?style=for-the-badge&color=f59e0b" alt="github stars" /></a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/React-18_UI-61DAFB?style=flat-square&logo=react&logoColor=black" alt="React" />
+  <img src="https://img.shields.io/badge/HTML5-Animation-E34F26?style=flat-square&logo=html5&logoColor=white" alt="HTML5" />
+  <img src="https://img.shields.io/badge/CSS3-Styling-1572B6?style=flat-square&logo=css3&logoColor=white" alt="CSS3" />
+  <img src="https://img.shields.io/badge/JavaScript-ESM-F7DF1E?style=flat-square&logo=javascript&logoColor=black" alt="JavaScript" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
+  <img src="https://img.shields.io/badge/Puppeteer-Rendering-40B5A4?style=flat-square&logo=puppeteer&logoColor=white" alt="Puppeteer" />
+  <img src="https://img.shields.io/badge/FFmpeg-MP4_H.264-007808?style=flat-square&logo=ffmpeg&logoColor=white" alt="FFmpeg" />
+  <img src="https://img.shields.io/badge/Vite-Build-646CFF?style=flat-square&logo=vite&logoColor=white" alt="Vite" />
+  <img src="https://img.shields.io/badge/AI_Agent-Skill_Ready-8B5CF6?style=flat-square" alt="AI Agent Skill" />
+  <img src="https://img.shields.io/badge/Local_Rendering-Private-10B981?style=flat-square" alt="Local Rendering" />
+  <img src="https://img.shields.io/badge/Open_Source-MIT-blue?style=flat-square" alt="Open Source" />
+</p>
 
 ---
 
@@ -51,6 +70,41 @@ npm run dev
 
 ---
 
+## Skill AI Agent (Kompatibel Semua AI Agents)
+
+CodeMotion Studio menyediakan skill standar terbuka (`SKILL.md`) di `skills/codemotion-studio/SKILL.md` yang kompatibel dengan **Antigravity, Claude Code, Codex, Cursor, Windsurf, OpenCode, GitHub Copilot**, dan agen lain yang mendukung format Agent Skills.
+
+### Opsi 1 — Install via `skills` CLI (Semua AI Agents)
+
+```bash
+npx skills add lordwanz/codemotion
+```
+
+### Opsi 2 — Install Langsung via CLI Bawaan `codemotion`
+
+```bash
+# Pasang otomatis ke folder skill universal (~/.agents/skills) & semua agent yang terdeteksi:
+npx codemotion install-skill
+
+# Atau paksa pasang ke semua direktori agent sekaligus (Claude, Codex, Cursor, Windsurf, OpenCode):
+npx codemotion install-skill --all
+```
+
+### Opsi 3 — Salin Manual
+
+| AI Agent | Lokasi Folder Skill |
+|---|---|
+| Universal / Antigravity | `~/.agents/skills/codemotion-studio/SKILL.md` |
+| Claude Code | `~/.claude/skills/codemotion-studio/SKILL.md` |
+| OpenAI Codex | `~/.codex/skills/codemotion-studio/SKILL.md` |
+| Cursor | `~/.cursor/skills/codemotion-studio/SKILL.md` |
+| Windsurf | `~/.codeium/windsurf/skills/codemotion-studio/SKILL.md` |
+| OpenCode | `~/.config/opencode/skills/codemotion-studio/SKILL.md` |
+
+Dengan skill ini, AI Agent dapat otomatis membuat file proyek `.framecode.json` yang deterministik per frame dan merendernya ke MP4 melalui CLI (`codemotion`) atau HTTP API (`POST /api/render`).
+
+---
+
 ## Alur Kerja di Studio
 
 1. **Pilih / Buat Scene** di panel **Explorer** (kiri) atau pilih starter project di tab **Templates**.
@@ -63,35 +117,9 @@ npm run dev
    - Drag & drop urutan scene, tarik tepi kanan klip untuk mengubah durasi, atau klik **Add Audio** untuk trek audio.
 4. **AI Agent Chat (Opsional)**:
    - Klik tombol **AI Agent** di Topbar, atur API Key di **Settings** (OpenAI, Gemini, Groq, OpenRouter, atau Ollama lokal), lalu minta AI membuat atau mengedit animasi scene secara langsung.
-5. **Render MP4**:
+5. **Render MP4 & Safe Cancel**:
    - Klik **Render Video**, pilih resolusi & FPS, lalu klik **Render MP4**.
    - Jika render dibatalkan (**Cancel Render**), FFmpeg & Puppeteer dihentikan dengan aman dan file sementara otomatis dibersihkan tanpa meninggalkan `.mp4` rusak.
-
----
-
-## Skill AI Agent (`SKILL.md`)
-
-Repo ini menyertakan skill siap pakai untuk AI Agent (Antigravity, Claude Code, Codex, Cursor, dll.) di:
-
-```text
-skills/codemotion-studio/SKILL.md
-```
-
-### Cara Memasang Skill ke AI Agent
-
-Salin folder `skills/codemotion-studio` ke direktori skills agen Anda, misalnya:
-
-```bash
-# Untuk Antigravity / .agents skills global:
-cp -r skills/codemotion-studio ~/.agents/skills/codemotion-studio
-
-# Atau untuk Claude Code:
-cp -r skills/codemotion-studio ~/.claude/skills/codemotion-studio
-```
-
-Dengan skill ini, AI Agent dapat langsung:
-- Membuat file proyek `.framecode.json` dengan animasi HTML/CSS/JS atau React/JSX yang deterministik per frame.
-- Merender video ke MP4 lewat CLI (`codemotion <file> --res=1080p --fps=30`) atau HTTP API (`POST /api/render`).
 
 ---
 
@@ -116,11 +144,11 @@ CodeMotion/
 ├── README.md
 ├── skills/
 │   └── codemotion-studio/
-│       └── SKILL.md             # Skill AI Agent untuk membuat & merender video
+│       └── SKILL.md             # Skill standar universal untuk semua AI Agents
 ├── server/
 │   ├── index.js                 # Express server, banner & logs, /api/render, /api/ai
 │   ├── renderer.js              # Puppeteer frame capture → FFmpeg MP4 (safe cancel)
-│   └── cli.js                   # CLI renderer (`codemotion` / `npm run render`)
+│   └── cli.js                   # CLI renderer & `install-skill`
 ├── scripts/
 │   └── copy-vendor.mjs          # Salin vendor runtime ke public/vendor
 └── src/
